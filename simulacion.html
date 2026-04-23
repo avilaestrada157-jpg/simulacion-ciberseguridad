@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulación</title>
+
+<style>
+body{margin:0;background:black;color:#0f0;font-family:monospace;text-align:center;overflow:hidden;}
+canvas{position:fixed;top:0;left:0;z-index:-1;}
+.glitch{font-size:40px;animation:glitch 1s infinite;}
+@keyframes glitch{0%{text-shadow:2px 2px red;}50%{text-shadow:-2px -2px blue;}100%{text-shadow:2px -2px red;}}
+#contador{font-size:50px;animation:blink 1s infinite;}
+@keyframes blink{50%{opacity:0.3;}}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<h1 class="glitch">💀 SISTEMA COMPROMETIDO 💀</h1>
+<p style="color:white;">SIMULACIÓN</p>
+
+<h2 id="texto"></h2>
+<h1 id="contador">10:00</h1>
+
+<button onclick="ir()">Continuar</button>
+
+<audio id="audio" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3">
+</audio>
+
+<script>
+// AUDIO
+function iniciarAudio(){
+ let a=document.getElementById("audio");
+ a.volume=0.3;
+ a.play().catch(()=>{});
+}
+document.addEventListener("click", iniciarAudio,{once:true});
+
+// CONTADOR
+function contador(){
+ let t=600;
+ let el=document.getElementById("contador");
+
+ let i=setInterval(()=>{
+  let m=Math.floor(t/60);
+  let s=t%60;
+  el.innerHTML=m+":"+(s<10?"0"+s:s);
+  t--;
+  if(t<0){clearInterval(i);el.innerHTML="00:00";}
+ },1000);
+}
+
+// TEXTO
+function escribir(){
+ let txt="Accediendo...\nEncriptando...\nAcceso bloqueado...";
+ let i=0;
+ let el=document.getElementById("texto");
+
+ function loop(){
+  if(i<txt.length){
+   if(txt[i]=="\n"){el.innerHTML+="<br>";}
+   else{el.innerHTML+=txt[i];}
+   i++;
+   setTimeout(loop,40);
+  }
+ }
+ loop();
+}
+
+// MATRIX
+let c=document.getElementById("matrix");
+let ctx=c.getContext("2d");
+c.height=window.innerHeight;
+c.width=window.innerWidth;
+
+let letras="01";
+let drops=[];
+for(let i=0;i<c.width/20;i++) drops[i]=1;
+
+function draw(){
+ ctx.fillStyle="rgba(0,0,0,0.05)";
+ ctx.fillRect(0,0,c.width,c.height);
+ ctx.fillStyle="#0f0";
+ ctx.font="15px monospace";
+ for(let i=0;i<drops.length;i++){
+  let t=letras[Math.floor(Math.random()*letras.length)];
+  ctx.fillText(t,i*20,drops[i]*20);
+  if(drops[i]*20>c.height && Math.random()>0.975) drops[i]=0;
+  drops[i]++;
+ }
+}
+setInterval(draw,33);
+
+window.addEventListener("load",()=>{
+ contador();
+ escribir();
+});
+
+function ir(){
+ window.location.href="pago.html";
+}
+</script>
+
+</body>
+</html>

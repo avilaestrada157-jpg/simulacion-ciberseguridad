@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pago</title>
+<style>
+body{background:#111;color:#0ff;text-align:center;font-family:monospace;}
+input{display:block;margin:10px auto;padding:10px;background:black;color:#0ff;border:1px solid #0ff;}
+button{padding:10px;background:#0ff;border:none;cursor:pointer;}
+</style>
+</head>
+
+<body>
+
+<h1>💳 Pago</h1>
+<p style="color:red;">Simulación</p>
+
+<input placeholder="Tarjeta">
+<input placeholder="Nombre">
+<input placeholder="Fecha">
+<input placeholder="CVV">
+
+<button onclick="pagar()">Pagar</button>
+
+<script>
+function pagar(){
+ window.location.href="final.html";
+}
+</script>
+
+</body>
+</html>

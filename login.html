@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;}
+.box{background:white;padding:30px;border-radius:10px;width:300px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+input{width:100%;padding:10px;margin:10px 0;border:1px solid #ccc;border-radius:5px;}
+button{width:100%;padding:10px;background:#ffd814;border:none;cursor:pointer;}
+.warning{color:red;font-size:12px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Iniciar sesión</h2>
+<p class="warning">⚠️ Simulación académica</p>
+
+<input id="user" placeholder="Correo">
+<input id="pass" type="password" placeholder="Contraseña">
+
+<button onclick="login()">Entrar</button>
+<p id="msg"></p>
+</div>
+
+<script>
+function login(){
+ let u=document.getElementById("user").value;
+ let p=document.getElementById("pass").value;
+
+ if(u===""||p===""){
+   document.getElementById("msg").innerText="Completa los campos";
+   return;
+ }
+
+ document.getElementById("msg").innerText="Verificando...";
+ setTimeout(()=>{ window.location.href="index.html"; },1000);
+}
+</script>
+
+</body>
+</html>
